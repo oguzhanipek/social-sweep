@@ -115,9 +115,14 @@ export default function PendingQueue({ rows, completed, skipped, onComplete, onC
     localStorage.removeItem(BATCH_QUEUE_KEY);
     localStorage.removeItem(BATCH_QUEUE_KEY + '-users');
     setBatchOpenMessage(count + ' hesap tamamlandı olarak kaydedildi.');
-    const next = Date.now() + (crossedBreak ? BATCH_BREAK_SECONDS : BETWEEN_ITEMS_SECONDS) * 1000;
-    localStorage.setItem(TIMER_KEY, String(next));
-    setNextAt(next);
+    if (crossedBreak) {
+      const next = Date.now() + BATCH_BREAK_SECONDS * 1000;
+      localStorage.setItem(TIMER_KEY, String(next));
+      setNextAt(next);
+    } else {
+      localStorage.removeItem(TIMER_KEY);
+      setNextAt(0);
+    }
   }
 
   function skipCurrent() {
